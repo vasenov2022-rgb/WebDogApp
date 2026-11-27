@@ -1,14 +1,10 @@
-using WebDogApp.Core.Contracts;
-using WebDogApp.Core.Services;
-using WebDogApp.Infrastructure.Data;
-using WebDogApp.Infrastructure.Data.Infrastructure;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using WebDogApp.Infrastructure.Data;
 
 namespace WebDogApp
 {
     public class Program
-
     {
         public static void Main(string[] args)
         {
@@ -16,13 +12,8 @@ namespace WebDogApp
 
             // Add services to the container.
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-            //builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            //    options.UseSqlServer(connectionString));
-
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseLazyLoadingProxies().UseSqlServer(connectionString));
-
-
+                options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
             //builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
@@ -41,12 +32,7 @@ namespace WebDogApp
 
             builder.Services.AddControllersWithViews();
 
-            builder.Services.AddTransient<IBreedService, BreedService>();
-            builder.Services.AddTransient<IDogService, DogService>();
-
             var app = builder.Build();
-
-            app.PrepareDatabase();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
