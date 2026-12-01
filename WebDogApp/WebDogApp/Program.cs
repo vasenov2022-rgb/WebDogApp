@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WebDogApp.Infrastructure.Data;
+using WebDogApp.Infrastructure.Data.Infrastructure;
 
 namespace WebDogApp
 {
