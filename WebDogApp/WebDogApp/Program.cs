@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
+using WebDogApp.Core.Contracts;
+using WebDogApp.Core.Services;
 using WebDogApp.Infrastructure.Data;
 using WebDogApp.Infrastructure.Data.Infrastructure;
 
@@ -37,7 +40,8 @@ namespace WebDogApp
             .AddEntityFrameworkStores<ApplicationDbContext>();
 
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddTransient<IBreedService, BreedService>();
+            builder.Services.AddTransient<IDogService, DogService>();
 
 
             var app = builder.Build();
